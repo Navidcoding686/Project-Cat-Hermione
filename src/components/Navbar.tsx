@@ -42,8 +42,8 @@ export default function Navbar() {
   Log In
 </Link>
           <Avatar>
-  <AvatarImage src="https://github.com/shadcn.png" />
-  <AvatarFallback>CN</AvatarFallback>
+  <AvatarImage referrerPolicy="no-referrer" src={user?.image as string} />
+  <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
 </Avatar>
           <Link
   href="/signup"
