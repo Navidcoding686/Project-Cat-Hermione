@@ -46,9 +46,10 @@ export default function Navbar() {
           <ArrowUpRight aria-hidden="true" className="text-emerald-700" />
         </Button>
         <div className="flex items-center justify-center gap-2 sm:justify-self-end">
-           
-          
-<Popover>
+
+       {
+user ? 
+  <Popover>
   <PopoverTrigger render={<Avatar>
   <AvatarImage referrerPolicy="no-referrer" src={user?.image as string} />
   <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
@@ -58,12 +59,15 @@ export default function Navbar() {
     <PopoverHeader>
       <PopoverTitle>{user?.name}</PopoverTitle>
       <PopoverDescription><p>{user?.email}</p>
+      <Link href="/create-events">Create Event</Link>
+      <p>Join Event</p>
+      <p>Manage Event</p>
       <Button onClick = {handleSignOut} variant="destructive">Sign Out</Button>
       </PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
-</Popover>
- <Link
+</Popover>: <>
+<Link
   href="/login"
   className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
 >
@@ -75,6 +79,9 @@ export default function Navbar() {
 >
   Sign Up
 </Link>
+</>
+       }    
+          
           
         </div>
       </div>
