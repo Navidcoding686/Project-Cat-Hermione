@@ -1,9 +1,16 @@
+"use client";
 import { ArrowUpRight, CalendarDays, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 
 export default function Navbar() {
+   const { data:session} = authClient.useSession();
+   const user  = session?.user;
+   console.log("User data:", user); // Log the user data to the console 
+
   return (
     <nav
       aria-label="Main navigation"
@@ -34,7 +41,10 @@ export default function Navbar() {
 >
   Log In
 </Link>
-          
+          <Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
           <Link
   href="/signup"
   className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
