@@ -17,7 +17,10 @@ import {
 export default function Navbar() {
    const { data:session} = authClient.useSession();
    const user  = session?.user;
-   console.log("User data:", user); // Log the user data to the console 
+   
+   const handleSignOut = async () => {
+    authClient.signOut();
+   }
 
   return (
     <nav
@@ -43,12 +46,7 @@ export default function Navbar() {
           <ArrowUpRight aria-hidden="true" className="text-emerald-700" />
         </Button>
         <div className="flex items-center justify-center gap-2 sm:justify-self-end">
-           <Link
-  href="/login"
-  className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
->
-  Log In
-</Link>
+           
           
 <Popover>
   <PopoverTrigger render={<Avatar>
@@ -58,11 +56,19 @@ export default function Navbar() {
   </PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
-      <PopoverTitle>Title</PopoverTitle>
-      <PopoverDescription>Description text here.</PopoverDescription>
+      <PopoverTitle>{user?.name}</PopoverTitle>
+      <PopoverDescription><p>{user?.email}</p>
+      <Button onClick = {handleSignOut} variant="destructive">Sign Out</Button>
+      </PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
 </Popover>
+ <Link
+  href="/login"
+  className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
+>
+  Log In
+</Link>
           <Link
   href="/signup"
   className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
