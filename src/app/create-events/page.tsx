@@ -30,7 +30,14 @@ const eventTypes = [
 ];
 
 export default function CreateEventPage() {
-  const [eventDate, setEventDate] = useState("");
+  const [eventData, setEventData] = useState({
+    title: "",
+    description: "",
+    eventType: "",
+    thumbnail: "",
+    location: "",
+    eventDate: "",
+  });
 
   const today = new Date();
   const localToday = [
@@ -39,18 +46,54 @@ export default function CreateEventPage() {
     String(today.getDate()).padStart(2, "0"),
   ].join("-");
 
-  const handleCreateEvent = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
+  ) => {
+    const { name, value } = e.target;
 
-    if (eventDate <= localToday) {
+    setEventData((previousData) => {
+      const updatedData = {
+        ...previousData,
+        [name]: value,
+      };
+
+      return updatedData;
+    });
+  };
+
+  const handleEventTypeChange = (value: string) => {
+    setEventData((previousData) => {
+      const updatedData = {
+        ...previousData,
+        eventType: value,
+      };
+
+      console.log("Current Event Data:", updatedData);
+
+      return updatedData;
+    });
+  };
+
+  const handleCreateEvent = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+    const res = await fetch("http://localhost:8000/create-events", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(eventData),
+    });
+
+    if (eventData.eventDate <= localToday) {
       alert("Please select a future date.");
       return;
     }
 
-    const formData = new FormData(e.currentTarget);
-    const eventData = Object.fromEntries(formData.entries());
-
-    console.log("Event Data:", eventData);
+    
 
     alert("Event form submitted successfully!");
   };
@@ -69,31 +112,44 @@ export default function CreateEventPage() {
           </CardHeader>
 
           <CardContent>
-            <form onSubmit={handleCreateEvent} className="space-y-5">
+            <form
+              onSubmit={handleCreateEvent}
+              className="space-y-5"
+            >
               <div className="space-y-2">
                 <Label htmlFor="title">Event Title</Label>
                 <Input
                   id="title"
                   name="title"
                   placeholder="Enter event title"
+                  value={eventData.title}
+                  onChange={handleChange}
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">
+                  Description
+                </Label>
                 <Textarea
                   id="description"
                   name="description"
                   placeholder="Describe your event..."
                   rows={4}
+                  value={eventData.description}
+                  onChange={handleChange}
                   required
                 />
               </div>
 
               <div className="space-y-2">
                 <Label>Event Type</Label>
-                <Select name="eventType" required>
+                <Select
+                  value={eventData.eventType}
+                  onValueChange={handleEventTypeChange}
+                  required
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select event type" />
                   </SelectTrigger>
@@ -116,6 +172,8 @@ export default function CreateEventPage() {
                   name="thumbnail"
                   type="url"
                   placeholder="https://example.com/image.jpg"
+                  value={eventData.thumbnail}
+                  onChange={handleChange}
                   required
                 />
               </div>
@@ -126,6 +184,8 @@ export default function CreateEventPage() {
                   id="location"
                   name="location"
                   placeholder="Enter event location"
+                  value={eventData.location}
+                  onChange={handleChange}
                   required
                 />
               </div>
@@ -137,8 +197,8 @@ export default function CreateEventPage() {
                   name="eventDate"
                   type="date"
                   min={localToday}
-                  value={eventDate}
-                  onChange={(e) => setEventDate(e.target.value)}
+                  value={eventData.eventDate}
+                  onChange={handleChange}
                   required
                 />
                 <p className="text-xs text-muted-foreground">
