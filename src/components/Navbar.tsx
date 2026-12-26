@@ -1,5 +1,7 @@
 import { ArrowUpRight, CalendarDays, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
 
 export default function Navbar() {
   return (
@@ -33,12 +35,14 @@ export default function Navbar() {
           >
             Log in
           </Button>
-          <Button
-            className="h-10 rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
-            type="button"
-          >
-            Sign Up
-          </Button>
+          
+          <Link
+  href="/signup"
+  className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
+>
+  Sign Up
+</Link>
+          
         </div>
       </div>
     </nav>

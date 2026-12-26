@@ -29,7 +29,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className={cn("flex flex-col gap-6")}>
+    <div className={cn("flex flex-col gap-6 max-w-6x mx-auto py-3")}>
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Create an account</CardTitle>
