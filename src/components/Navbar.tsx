@@ -28,13 +28,12 @@ export default function Navbar() {
           <ArrowUpRight aria-hidden="true" className="text-emerald-700" />
         </Button>
         <div className="flex items-center justify-center gap-2 sm:justify-self-end">
-          <Button
-            className="h-10 rounded-full px-4 text-stone-700 hover:bg-stone-100 hover:text-stone-950"
-            type="button"
-            variant="ghost"
-          >
-            Log in
-          </Button>
+           <Link
+  href="/login"
+  className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
+>
+  Log In
+</Link>
           
           <Link
   href="/signup"
