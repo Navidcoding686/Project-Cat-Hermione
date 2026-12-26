@@ -4,6 +4,14 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 
 export default function Navbar() {
@@ -41,10 +49,20 @@ export default function Navbar() {
 >
   Log In
 </Link>
-          <Avatar>
+          
+<Popover>
+  <PopoverTrigger render={<Avatar>
   <AvatarImage referrerPolicy="no-referrer" src={user?.image as string} />
   <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
-</Avatar>
+</Avatar>}>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description text here.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
           <Link
   href="/signup"
   className="inline-flex h-10 items-center justify-center rounded-full bg-emerald-800 px-5 text-white shadow-sm hover:bg-emerald-700"
