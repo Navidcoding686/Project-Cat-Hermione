@@ -73,7 +73,7 @@ user ?
       <PopoverDescription>{user?.email}</PopoverDescription>
       <PopoverDescription><Link href="/create-events">Create Event</Link></PopoverDescription>
       <PopoverDescription><Link href="/join-events">Join Event</Link></PopoverDescription>
-      <PopoverDescription><Link href="/manage-events">Manage Event</Link></PopoverDescription>
+      <PopoverDescription><Link href="/manageEvents">Manage Event</Link></PopoverDescription>
       <Button onClick = {handleSignOut} variant="destructive">Sign Out</Button>
     </PopoverHeader>
   </PopoverContent>
