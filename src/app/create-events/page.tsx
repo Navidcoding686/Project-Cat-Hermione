@@ -59,6 +59,7 @@ export default function CreateEventPage() {
         [name]: value,
       };
 
+
       return updatedData;
     });
   };
@@ -69,17 +70,25 @@ export default function CreateEventPage() {
         ...previousData,
         eventType: value,
       };
-
-      console.log("Current Event Data:", updatedData);
+ 
 
       return updatedData;
     });
   };
 
   const handleCreateEvent = async (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
+  event: React.FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
+
+
+  if (eventData.eventDate <= localToday) {
+    alert("Please select a future date.");
+    return;
+  }
+
+  try {
+  
     const res = await fetch("http://localhost:8000/create-events", {
       method: "POST",
       headers: {
@@ -87,16 +96,22 @@ export default function CreateEventPage() {
       },
       body: JSON.stringify(eventData),
     });
-
-    if (eventData.eventDate <= localToday) {
-      alert("Please select a future date.");
-      return;
-    }
-
     
 
+    const data = await res.json();
+
+    console.log("Response from server:", data);
+
+    if (!res.ok) {
+      throw new Error("Failed to create event");
+    }
+
     alert("Event form submitted successfully!");
-  };
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Something went wrong!");
+  }
+};
 
   return (
     <div className="min-h-screen bg-stone-50 px-4 py-10">

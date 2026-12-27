@@ -42,7 +42,11 @@ export default function Navbar() {
           size="lg"
         >
           <CalendarDays aria-hidden="true" />
+          <Link
+          href="/upcoming-events"
+          >
           Upcoming Events
+          </Link>
           <ArrowUpRight aria-hidden="true" className="text-emerald-700" />
         </Button>
         <div className="flex items-center justify-center gap-2 sm:justify-self-end">
@@ -50,20 +54,27 @@ export default function Navbar() {
        {
 user ? 
   <Popover>
-  <PopoverTrigger render={<Avatar>
-  <AvatarImage referrerPolicy="no-referrer" src={user?.image as string} />
-  <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
-</Avatar>}>
-  </PopoverTrigger>
+  <PopoverTrigger
+  render={
+    <button type="button">
+      <Avatar>
+        <AvatarImage
+          referrerPolicy="no-referrer"
+          src={user?.image as string}
+        />
+        <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
+      </Avatar>
+    </button>
+  }
+/>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>{user?.name}</PopoverTitle>
-      <PopoverDescription><p>{user?.email}</p>
-      <Link href="/create-events">Create Event</Link>
-      <p>Join Event</p>
-      <p>Manage Event</p>
+      <PopoverDescription>{user?.email}</PopoverDescription>
+      <PopoverDescription><Link href="/create-events">Create Event</Link></PopoverDescription>
+      <PopoverDescription><Link href="/join-events">Join Event</Link></PopoverDescription>
+      <PopoverDescription><Link href="/manage-events">Manage Event</Link></PopoverDescription>
       <Button onClick = {handleSignOut} variant="destructive">Sign Out</Button>
-      </PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
 </Popover>: <>
