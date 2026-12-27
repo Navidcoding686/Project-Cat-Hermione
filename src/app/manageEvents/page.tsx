@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import ManageCard from "@/components/manageCard";
+import ManageCard from "@/components/manageCard"
 
 interface Event {
   _id: string;
