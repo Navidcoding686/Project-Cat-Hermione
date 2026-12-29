@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -32,21 +33,57 @@ export default function LoginPage() {
       password: string;
     };
 
+    // Email validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+
+    // Password validation
+    if (!/[A-Z]/.test(user.password)) {
+      toast.error("Password must have an uppercase letter");
+      return;
+    }
+
+    if (!/[a-z]/.test(user.password)) {
+      toast.error("Password must have a lowercase letter");
+      return;
+    }
+
+    if (user.password.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
     try {
       const { data, error } = await authClient.signIn.email({
         ...user,
       });
 
       if (error) {
-        console.error("Login error:", error);
+        toast.error(error.message || "Login failed");
         return;
       }
 
       if (data) {
+        toast.success("Login successful!");
         router.push("/");
       }
     } catch (err) {
       console.error("Something went wrong:", err);
+      toast.error("Something went wrong. Please try again.");
+    }
+  };
+
+  // GitHub login
+  const handleGithubLogin = async () => {
+    const { error } = await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/",
+    });
+
+    if (error) {
+      toast.error(error.message || "GitHub login failed");
     }
   };
 
@@ -92,6 +129,15 @@ export default function LoginPage() {
                 <Field>
                   <Button type="submit" className="w-full">
                     Log In
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={handleGithubLogin}
+                  >
+                    Continue with GitHub
                   </Button>
 
                   <FieldDescription className="text-center">

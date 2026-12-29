@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -34,26 +35,40 @@ export default function SignUpPage() {
       password: string;
     };
 
+    // Password validation
+    if (!/[A-Z]/.test(user.password)) {
+      toast.error("Password must have an uppercase letter");
+      return;
+    }
+
+    if (!/[a-z]/.test(user.password)) {
+      toast.error("Password must have a lowercase letter");
+      return;
+    }
+
+    if (user.password.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
     try {
       const { data, error } = await authClient.signUp.email({
         ...user,
       });
 
       if (error) {
-  console.dir(error, { depth: null });
-
-  console.log("Error message:", error.message);
-  console.log("Error status:", error.status);
-  console.log("Error statusText:", error.statusText);
-
-  return;
-}
+        console.log("Error message:", error.message);
+        toast.error(error.message || "Registration failed");
+        return;
+      }
 
       if (data) {
+        toast.success("Registration successful!");
         router.push("/");
       }
     } catch (err) {
       console.error("Something went wrong:", err);
+      toast.error("Something went wrong. Please try again.");
     }
   };
 

@@ -75,7 +75,7 @@ const ManageCard = ({ event }: ManageCardProps) => {
 
       <div className="mt-4 flex gap-3">
   <div className="flex-1 [&_button]:w-full [&_button]:h-full [&_button]:rounded-lg [&_button]:bg-blue-500 [&_button:hover]:bg-blue-600 [&_button]:text-white [&_button]:transition">
-    <EditInfo />
+    <EditInfo event={event}/>
   </div>
 
   <button

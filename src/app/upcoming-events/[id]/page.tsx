@@ -9,6 +9,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import JoinButton from "@/components/JoinButton";
+import { getTokenFromServer} from '@/lib/getTokenFormServer';
+
 
 interface EventDetails {
     title: string;
@@ -25,7 +28,15 @@ const upcomingDetails = async ({
     params: Promise<{ id: string }>;
 }) => {
     const { id } = await params;
-    const res = await fetch(`http://localhost:8000/upcoming-event/${id}`);
+    
+    const token = await getTokenFromServer()
+    
+    const res = await fetch(`http://localhost:8000/upcoming-event/${id}`,{
+        headers : {
+            authorization : `Bearer ${token}`
+        }
+
+    });
     const data: EventDetails = await res.json();
     console.log(data);
 
@@ -126,12 +137,7 @@ const upcomingDetails = async ({
                                         </div>
                                     </div>
                                 </dl>
-                                <button
-                                    type="button"
-                                    className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-800 px-5 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-                                >
-                                    Join event
-                                </button>
+                                <JoinButton eventId = {id}></JoinButton>
                                 <div className="mt-6 flex items-start gap-3 border-t border-stone-200 pt-5">
                                     <HeartHandshake
                                         aria-hidden="true"

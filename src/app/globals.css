@@ -128,3 +128,44 @@
     @apply font-sans;
   }
 }
+/* Dark mode colors for the fixed Tailwind colors */
+.dark .bg-stone-50,
+.dark .bg-\[\#f7f7f1\] {
+  background-color: #0f1412;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/95,
+.dark .bg-white\/75 {
+  background-color: #19211e;
+}
+
+.dark .text-stone-900,
+.dark .text-stone-700 {
+  color: #f1f5f3;
+}
+
+.dark .text-stone-600,
+.dark .text-stone-500 {
+  color: #a3b1ab;
+}
+
+.dark .border-stone-200,
+.dark .border-stone-200\/80,
+.dark .border-stone-300 {
+  border-color: #2c3a34;
+}
+
+.dark .text-emerald-900,
+.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+/* Navbar "Upcoming Events" button */
+.dark .bg-emerald-50\/80,
+.dark .bg-emerald-50\/80:hover {
+  background-color: #123228;
+  border-color: #1f5142;
+  color: #d1fae5;
+}

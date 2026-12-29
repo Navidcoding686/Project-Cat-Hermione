@@ -4,21 +4,25 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "www.intertek.com",
-      },
-      {
-        protocol: "https",
-        hostname: "example.com",
-      },
-    ],
-  },
+  remotePatterns: [
+    {
+      protocol: "https",
+      hostname: "images.unsplash.com",
+    },
+    {
+      protocol: "https",
+      hostname: "images.pexels.com", // add this
+    },
+    {
+      protocol: "https",
+      hostname: "www.intertek.com",
+    },
+    {
+      protocol: "https",
+      hostname: "example.com",
+    },
+  ],
+},
 
   turbopack: {
     rules: {

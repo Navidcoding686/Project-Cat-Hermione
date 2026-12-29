@@ -1,61 +1,88 @@
-import { UsersRound } from "lucide-react";
+import Link from "next/link";
+import { HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
 
-export default function Footer() {
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/upcoming-events", label: "Upcoming Events" },
+  { href: "/create-events", label: "Create Event" },
+  { href: "/manageEvents", label: "Manage Events" },
+  { href: "/joined-events", label: "Joined Events" },
+];
+
+const socials = [
+  { href: "https://facebook.com", label: "Facebook" },
+  { href: "https://instagram.com", label: "Instagram" },
+  { href: "https://linkedin.com", label: "LinkedIn" },
+];
+
+const Footer = () => {
   return (
-    <footer className="bg-stone-950 px-4 py-10 text-white sm:py-14">
-      <div className="container mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-800 via-emerald-800 to-teal-900 px-6 py-8 shadow-xl shadow-stone-950/10 sm:px-10 sm:py-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full border-[36px] border-white/[0.06]"
-          />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-            <div className="max-w-xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-200">
-                Stay in the loop
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Good plans start together.
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-emerald-50/80 sm:text-base">
-                Leave your email and keep an eye out for moments worth sharing.
-              </p>
-            </div>
-
-            <div className="flex w-full max-w-lg flex-col gap-3 rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur sm:flex-row">
-              <label className="sr-only" htmlFor="footer-email">
-                Email address
-              </label>
-              <input
-                autoComplete="email"
-                className="h-12 min-w-0 flex-1 rounded-xl border border-transparent bg-white px-4 text-sm text-stone-900 outline-none placeholder:text-stone-400 focus:border-emerald-300 focus:ring-2 focus:ring-emerald-200"
-                id="footer-email"
-                inputMode="email"
-                placeholder="Your email address"
-                type="text"
-              />
-              <button
-                className="h-12 shrink-0 rounded-xl bg-amber-300 px-6 text-sm font-semibold text-emerald-950 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                type="button"
-              >
-                I&apos;m in
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-white/10 text-emerald-200">
-              <UsersRound aria-hidden="true" className="size-4" />
-            </span>
-            <span className="font-semibold tracking-tight">TogetherWe</span>
-          </div>
-          <p className="text-center text-sm text-stone-400">
-            Bring people together, one moment at a time.
+    <footer className="mt-12 px-4 pb-6 sm:px-6">
+    <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-emerald-950 text-emerald-50">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold">
+            <HeartHandshake className="size-7 text-amber-300" />
+            Community Events
+          </Link>
+          <p className="mt-4 text-sm leading-6 text-emerald-100/70">
+            Join hands with your neighbors to clean, plant, donate and make a
+            real difference.
           </p>
         </div>
+
+        <div>
+          <h3 className="font-semibold text-amber-300">Quick Links</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-emerald-100/70 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-amber-300">Contact Us</h3>
+          <ul className="mt-4 space-y-3 text-sm text-emerald-100/70">
+            <li className="flex items-center gap-2">
+              <MapPin className="size-4" /> Your City, Bangladesh
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="size-4" /> +880 1XXX-XXXXXX
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail className="size-4" /> your-email@example.com
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-amber-300">Follow Us</h3>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-amber-300 hover:text-emerald-950"
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 py-5 text-center text-sm text-emerald-100/60">
+        © {new Date().getFullYear()} Community Events. All rights reserved.
+      </div>
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;

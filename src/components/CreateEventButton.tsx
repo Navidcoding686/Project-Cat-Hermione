@@ -1,7 +1,8 @@
-
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client"
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 export interface EventData {
   title: string;
@@ -19,11 +20,14 @@ export interface CreateEventPayload extends EventData {
 }
 
 export async function submitCreateEvent(eventData: CreateEventPayload) {
+
+  const token = await getTokenFromClient();
   
   const oldResponse = await fetch("http://localhost:8000/create-events", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      authorization : `Bearer ${token}`
     },
     body: JSON.stringify(eventData),
   });

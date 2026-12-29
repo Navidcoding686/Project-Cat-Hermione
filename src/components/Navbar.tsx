@@ -2,6 +2,7 @@
 import { ArrowUpRight, CalendarDays, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -50,6 +51,7 @@ export default function Navbar() {
           <ArrowUpRight aria-hidden="true" className="text-emerald-700" />
         </Button>
         <div className="flex items-center justify-center gap-2 sm:justify-self-end">
+           <ThemeToggle />
 
        {
 user ? 
@@ -72,7 +74,7 @@ user ?
       <PopoverTitle>{user?.name}</PopoverTitle>
       <PopoverDescription>{user?.email}</PopoverDescription>
       <PopoverDescription><Link href="/create-events">Create Event</Link></PopoverDescription>
-      <PopoverDescription><Link href="/join-events">Join Event</Link></PopoverDescription>
+      <PopoverDescription><Link href="/joined-events">Joined Events</Link></PopoverDescription>
       <PopoverDescription><Link href="/manageEvents">Manage Event</Link></PopoverDescription>
       <Button onClick = {handleSignOut} variant="destructive">Sign Out</Button>
     </PopoverHeader>
