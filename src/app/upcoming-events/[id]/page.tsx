@@ -31,7 +31,7 @@ const upcomingDetails = async ({
     
     const token = await getTokenFromServer()
     
-    const res = await fetch(`http://localhost:8000/upcoming-event/${id}`,{
+    const res = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/upcoming-event/${id}`,{
         headers : {
             authorization : `Bearer ${token}`
         }

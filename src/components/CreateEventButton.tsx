@@ -23,7 +23,7 @@ export async function submitCreateEvent(eventData: CreateEventPayload) {
 
   const token = await getTokenFromClient();
   
-  const oldResponse = await fetch("http://localhost:8000/create-events", {
+  const oldResponse = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/create-events`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -37,7 +37,7 @@ export async function submitCreateEvent(eventData: CreateEventPayload) {
   }
 
   
-  const newResponse = await fetch("http://localhost:8000/my-created-events", {
+  const newResponse = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/my-created-events`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

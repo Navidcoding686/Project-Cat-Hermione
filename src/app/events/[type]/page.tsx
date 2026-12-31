@@ -19,7 +19,7 @@ const EventsPage = async ({ params }: EventsPageProps) => {
   const { type } = await params;
 
   const res = await fetch(
-    `http://localhost:8000/events-by-type/${type}`,
+    `${process.env.NEXR_PUBLIC_API_URL}/events-by-type/${type}`,
     { cache: "no-store" }
   );
 

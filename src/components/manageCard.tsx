@@ -29,7 +29,7 @@ const ManageCard = ({ event }: ManageCardProps) => {
 
     try {
       const res = await fetch(
-        `http://localhost:8000/managed-events/${event._id}`,
+        `${process.env.NEXR_PUBLIC_API_URL}/managed-events/${event._id}`,
         { method: "DELETE" }
       );
 

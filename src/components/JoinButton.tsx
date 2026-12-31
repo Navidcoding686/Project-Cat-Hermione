@@ -15,7 +15,7 @@ export default function JoinButton({ eventId }: { eventId: string }) {
       return;
     }
 
-    const res = await fetch("http://localhost:8000/joined-events", {
+    const res = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/joined-events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ eventId, email: session.user.email }),

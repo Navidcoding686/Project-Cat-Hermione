@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 const EventCategories = async () => {
-  const res = await fetch("http://localhost:8000/event-categories", {
+  const res = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/event-categories`, {
     cache: "no-store",
   });
 

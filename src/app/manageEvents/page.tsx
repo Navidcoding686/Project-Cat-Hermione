@@ -20,7 +20,7 @@ const manageEvents = async () => {
   const user = session?.user;
 
   const res = await fetch(
-    `http://localhost:8000/managed-events/${user?.email}`
+    `${process.env.NEXR_PUBLIC_API_URL}/managed-events/${user?.email}`
   );
 
   const data: Event[] = await res.json();

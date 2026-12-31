@@ -13,7 +13,7 @@ interface Event {
 }
 
 const RecentEvents = async () => {
-  const res = await fetch("http://localhost:8000/featured-events", {
+  const res = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/featured-events`, {
     cache: "no-store",
   });
   const events: Event[] = await res.json();
