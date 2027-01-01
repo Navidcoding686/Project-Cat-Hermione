@@ -66,12 +66,14 @@ export default function CreateEvent() {
     }));
   };
 
-  const handleEventTypeChange = (value: string) => {
-    setEventData((previousData) => ({
-      ...previousData,
-      eventType: value,
-    }));
-  };
+  const handleEventTypeChange = (value: string | null) => {
+  if (value === null) return;
+
+  setEventData((previousData) => ({
+    ...previousData,
+    eventType: value,
+  }));
+};
 
   const handleCreateEvent = async (
     event: React.FormEvent<HTMLFormElement>

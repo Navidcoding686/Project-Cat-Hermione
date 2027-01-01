@@ -15,7 +15,7 @@ interface Event {
 }
 
 const upcoming = async () => {
-    const res = await fetch('${process.env.NEXR_PUBLIC_API_URL}/upcoming-events');
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/upcoming-events`);
 
     const data: Event[] = await res.json();
 

@@ -121,7 +121,7 @@ const EditInfo = ({ event }: EditInfoProps) => {
 
     try {
       const res = await fetch(
-        `${process.env.NEXR_PUBLIC_API_URL}/managed-events/${event._id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/managed-events/${event._id}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },

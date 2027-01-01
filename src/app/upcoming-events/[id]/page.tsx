@@ -29,14 +29,9 @@ const upcomingDetails = async ({
 }) => {
     const { id } = await params;
     
-    const token = await getTokenFromServer()
     
-    const res = await fetch(`${process.env.NEXR_PUBLIC_API_URL}/upcoming-event/${id}`,{
-        headers : {
-            authorization : `Bearer ${token}`
-        }
-
-    });
+    
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/upcoming-event/${id}`);
     const data: EventDetails = await res.json();
     console.log(data);
 

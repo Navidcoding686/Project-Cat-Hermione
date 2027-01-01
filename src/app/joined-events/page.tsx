@@ -28,7 +28,7 @@ export default function JoinedEvents() {
   useEffect(() => {
     if (!email) return;
 
-    fetch(`${process.env.NEXR_PUBLIC_API_URL}/joined-events/${email}`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/joined-events/${email}`)
       .then((res) => res.json())
       .then((data) => setEvents(data));
   }, [email]);
